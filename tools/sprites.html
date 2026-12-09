@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Sprite sheet</title>
+<style>
+  body { background: #15121c; color: #ddd; font: 13px system-ui; margin: 16px; }
+  canvas { image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+import { ENEMIES, knight, idleFrame, hurtFrame, deathFrame, poseFrame } from '../src/characters.js';
+// 全キャラの全フレームを一覧表示する（確認・README 用）
+const S = 4;
+const rows = [
+  ...ENEMIES.map((e) => [e.id, [idleFrame(e, 0), hurtFrame(e), ...e.death.map((_, i) => deathFrame(e, i))]]),
+  ['knight', [idleFrame(knight, 0), poseFrame(knight, 'windup'), poseFrame(knight, 'swing'), poseFrame(knight, 'follow')]],
+];
+const cw = 80, ch = 60;
+const c = document.getElementById('c');
+c.width = cw * 10 * S; c.height = ch * rows.length * S;
+const ctx = c.getContext('2d');
+ctx.imageSmoothingEnabled = false;
+ctx.fillStyle = '#2a2436'; ctx.fillRect(0, 0, c.width, c.height);
+rows.forEach(([id, frames], r) => {
+  frames.forEach((f, i) => {
+    const x = i * cw * S, y = r * ch * S;
+    ctx.fillStyle = (i + r) % 2 ? '#2e2840' : '#342d48';
+    ctx.fillRect(x, y, cw * S, ch * S);
+    ctx.drawImage(f.canvas, x + (cw / 2 - f.ox) * S, y + (ch - 6 - f.oy) * S, f.w * S, f.h * S);
+    ctx.fillStyle = '#8a7aa8'; ctx.fillRect(x, y + (ch - 6) * S, cw * S, 2);
+  });
+});
+window.ready = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D Enemy Death Effects Lab</title>
+<meta name="description" content="Dissolve, knockdown, ghost and more: six 2D enemy death effects rendered with procedural pixel art in plain JavaScript.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="title">2D 敵の死亡エフェクト ラボ</h1>
+    <p id="subtitle"></p>
+  </div>
+  <nav>
+    <a id="readme" href="https://github.com/kumi0708/2d-enemy-death-effects-lab" target="_blank" rel="noopener"></a>
+    <button id="lang" class="chip"></button>
+  </nav>
+</header>
+
+<main>
+  <div class="stage"><canvas id="view"></canvas></div>
+
+  <section class="panel">
+    <div class="group">
+      <h2 id="lbl-styles"></h2>
+      <div id="styles" class="styles"></div>
+    </div>
+    <div class="row">
+      <div class="group">
+        <h2 id="lbl-enemy"></h2>
+        <div id="enemies" class="chips"></div>
+      </div>
+      <div class="group">
+        <h2 id="lbl-view"></h2>
+        <div class="chips">
+          <button id="attack" class="chip primary"></button>
+          <button id="auto" class="chip"></button>
+          <button id="compare" class="chip"></button>
+          <button id="debug" class="chip"></button>
+          <button id="speed" class="chip"></button>
+        </div>
+      </div>
+    </div>
+    <div class="info">
+      <h3 id="info-name"></h3>
+      <p id="info-desc"></p>
+      <ul id="info-spec"></ul>
+    </div>
+    <p id="keys" class="keys"></p>
+  </section>
+</main>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

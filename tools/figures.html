@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Figures</title>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+  body { background: #0c0a16; margin: 16px; font-family: "DotGothic16", monospace; }
+  figure { margin: 0 0 24px; }
+  canvas { display: block; image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<!-- 開いた時にフォントを先読みしておく -->
+<span style="font-family:'DotGothic16';position:absolute;opacity:0">あA</span>
+<script type="module">
+  await document.fonts.load('16px "DotGothic16"', 'あA');
+  await import('./figures.js');
+</script>
+</body>
+</html>

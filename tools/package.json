@@ -1,0 +1,8 @@
+{
+  "name": "death-effects-lab-tools",
+  "private": true,
+  "type": "module",
+  "description": "README 用の画像/GIF を書き出す開発ツール",
+  "scripts": { "capture": "node capture.mjs" },
+  "devDependencies": { "gifenc": "^1.0.3", "puppeteer-core": "^24.0.0" }
+}
