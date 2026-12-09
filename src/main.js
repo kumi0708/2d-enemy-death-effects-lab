@@ -259,7 +259,7 @@ export function render() {
   vg.addColorStop(1, 'rgba(4,0,12,0.6)');
   vctx.fillStyle = vg; vctx.fillRect(0, 0, view.width, view.height);
 
-  if (state.mode === 'compare') drawLabels();
+  if (state.mode === 'compare' && !params.has('nolabels')) drawLabels();
   if (world.hitstop > 0 || world.slowmo > 0) drawTimeBadge();
   if (state.debug) drawDebug(infos);
 }
